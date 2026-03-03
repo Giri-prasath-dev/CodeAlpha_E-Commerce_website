@@ -1,0 +1,121 @@
+{% extends 'base.html' %} {% block title %}Products - Stelmart{% endblock %}
+{%block content %}
+<div class="container">
+  <div class="row my-4">
+    <div class="col-12">
+      <h2>All Products</h2>
+    </div>
+  </div>
+
+  <!-- Products Grid -->
+  <div class="row">
+    {% if products %} {% for product in products %}
+    <div class="col-md-3 col-sm-6 mb-4">
+      <div class="card product-card h-100">
+        {% if product.image %}
+        <img
+          src="{{ product.image.url }}"
+          class="card-img-top"
+          alt="{{ product.name }}"
+        />
+        {% elif product.image_url %}
+        <img
+          src="{{ product.image_url }}"
+          class="card-img-top"
+          alt="{{ product.name }}"
+        />
+        {% else %}
+        <div class="text-center p-4 bg-light">
+          <i class="fas fa-image fa-3x text-muted"></i>
+        </div>
+        {% endif %}
+        <div class="card-body">
+          <h5 class="card-title">{{ product.name }}</h5>
+          <p class="card-text text-muted">
+            {{ product.description|truncatewords:10 }}
+          </p>
+          <h4 class="text-primary">₹{{ product.price }}</h4>
+          {% if product.stock_quantity > 0 %}
+          <span class="badge bg-success">In Stock</span>
+          {% else %}
+          <span class="badge bg-danger">Out of Stock</span>
+          {% endif %}
+        </div>
+        <div class="card-footer bg-white border-top-0">
+          <a
+            href="{% url 'store:product_detail' product.slug %}"
+            class="btn btn-outline-primary w-100"
+            >View Details</a
+          >
+        </div>
+      </div>
+    </div>
+    {% endfor %} {% else %}
+    <div class="col-12">
+      <p class="text-center">No products found.</p>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Pagination -->
+  {% if page_obj.has_other_pages %}
+  <div class="row my-4">
+    <div class="col-12">
+      <nav>
+        <ul class="pagination justify-content-center">
+          {% if page_obj.has_previous %}
+          <li class="page-item">
+            <a class="page-link" href="?page=1">First</a>
+          </li>
+          <li class="page-item">
+            <a
+              class="page-link"
+              href="?page={{ page_obj.previous_page_number }}"
+              >Previous</a
+            >
+          </li>
+          {% else %}
+          <li class="page-item disabled">
+            <span class="page-link">First</span>
+          </li>
+          <li class="page-item disabled">
+            <span class="page-link">Previous</span>
+          </li>
+          {% endif %} 
+          {% for num in page_obj.paginator.page_range %} 
+            {% if page_obj.number == num %}
+            <li class="page-item active">
+              <span class="page-link">{{ num }}</span>
+            </li>
+            {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+            <li class="page-item">
+              <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+            </li>
+            {% endif %} 
+          {% endfor %} 
+          {% if page_obj.has_next %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.next_page_number }}"
+              >Next</a
+            >
+          </li>
+          <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}"
+              >Last</a
+            >
+          </li>
+          {% else %}
+          <li class="page-item disabled">
+            <span class="page-link">Next</span>
+          </li>
+          <li class="page-item disabled">
+            <span class="page-link">Last</span>
+          </li>
+          {% endif %}
+        </ul>
+      </nav>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

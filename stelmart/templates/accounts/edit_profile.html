@@ -1,0 +1,68 @@
+{% extends 'base.html' %} {% block title %}Edit Profile - Stelmart{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card mt-5">
+        <div class="card-header">
+          <h4>Edit Profile</h4>
+        </div>
+        <div class="card-body">
+          <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label for="id_email" class="form-label">Email Address</label>
+              <input
+                type="email"
+                name="email"
+                id="id_email"
+                class="form-control"
+                value="{{ form.email.value|default:user.email }}"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="id_first_name" class="form-label">First Name</label>
+              <input
+                type="text"
+                name="first_name"
+                id="id_first_name"
+                class="form-control"
+                value="{{ form.first_name.value|default:user.first_name }}"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="id_last_name" class="form-label">Last Name</label>
+              <input
+                type="text"
+                name="last_name"
+                id="id_last_name"
+                class="form-control"
+                value="{{ form.last_name.value|default:user.last_name }}"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="id_phone" class="form-label">Phone Number</label>
+              <input
+                type="text"
+                name="phone"
+                id="id_phone"
+                class="form-control"
+                value="{{ form.phone.value|default:user.phone }}"
+              />
+            </div>
+            <button type="submit" class="btn btn-primary w-100">
+              Update Profile
+            </button>
+          </form>
+        </div>
+        <div class="card-footer text-center">
+          <a href="{% url 'accounts:profile' %}">Cancel</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %} {% block title %}Profile - Stelmart{% endblock %} 
+{%block content %}
+<div class="container">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card mt-4">
+        <div class="card-header">
+          <h4>My Profile</h4>
+        </div>
+        <div class="card-body">
+          <table class="table">
+            <tr>
+              <th>Email:</th>
+              <td>{{ user.email }}</td>
+            </tr>
+            <tr>
+              <th>First Name:</th>
+              <td>{{ user.first_name }}</td>
+            </tr>
+            <tr>
+              <th>Last Name:</th>
+              <td>{{ user.last_name }}</td>
+            </tr>
+            <tr>
+              <th>Phone:</th>
+              <td>{{ user.phone|default:"Not provided" }}</td>
+            </tr>
+            <tr>
+              <th>Date Joined:</th>
+              <td>{{ user.date_joined }}</td>
+            </tr>
+          </table>
+          <a href="{% url 'accounts:edit_profile' %}" class="btn btn-primary"
+            >Edit Profile</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

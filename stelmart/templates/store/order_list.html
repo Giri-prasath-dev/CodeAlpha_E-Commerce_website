@@ -1,0 +1,60 @@
+{% extends 'base.html' %} {% block title %}My Orders - Stelmart{% endblock %} 
+{%block content %}
+<div class="container">
+  <div class="row my-4">
+    <div class="col-12">
+      <h2>My Orders</h2>
+    </div>
+  </div>
+
+  {% if orders %}
+  <div class="row">
+    <div class="col-12">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Order Number</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Total</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in orders %}
+          <tr>
+            <td>{{ order.order_number }}</td>
+            <td>{{ order.order_date }}</td>
+            <td>
+              <span
+                class="badge bg-{% if order.status == 'delivered' %}success{% elif order.status == 'cancelled' %}danger{% else %}warning{% endif %}"
+              >
+                {{ order.get_status_display }}
+              </span>
+            </td>
+            <td>₹{{ order.total_amount }}</td>
+            <td>
+              <a
+                href="{% url 'store:order_detail' order.order_number %}"
+                class="btn btn-sm btn-primary"
+                >View Details</a
+              >
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% else %}
+  <div class="row">
+    <div class="col-12 text-center">
+      <p>You haven't placed any orders yet.</p>
+      <a href="{% url 'store:product_list' %}" class="btn btn-primary"
+        >Start Shopping</a
+      >
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

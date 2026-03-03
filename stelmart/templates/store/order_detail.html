@@ -1,0 +1,77 @@
+{% extends 'base.html' %} 
+{% block title %}Order #{{ order.order_number }} - Stelmart{% endblock %} {% block content %}
+<div class="container">
+  <div class="row my-4">
+    <div class="col-12">
+      <h2>Order #{{ order.order_number }}</h2>
+      <p class="text-muted">Placed on {{ order.order_date }}</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-8">
+      <div class="card mb-3">
+        <div class="card-header">
+          <h4>Order Items</h4>
+        </div>
+        <div class="card-body">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Subtotal</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in order.items.all %}
+              <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.price }}</td>
+                <td>₹{{ item.get_subtotal }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card mb-3">
+        <div class="card-header">
+          <h4>Order Summary</h4>
+        </div>
+        <div class="card-body">
+          <p>
+            <strong>Status:</strong>
+            <span
+              class="badge bg-{% if order.status == 'delivered' %}success{% elif order.status == 'cancelled' %}danger{% else %}warning{% endif %}"
+            >
+              {{ order.get_status_display }}
+            </span>
+          </p>
+          <p><strong>Total:</strong> ₹{{ order.total_amount }}</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h4>Shipping Address</h4>
+        </div>
+        <div class="card-body">
+          <p>{{ order.shipping_address }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-3">
+    <div class="col-12">
+      <a href="{% url 'store:order_list' %}" class="btn btn-secondary"
+        >Back to Orders</a
+      >
+    </div>
+  </div>
+</div>
+{% endblock %}

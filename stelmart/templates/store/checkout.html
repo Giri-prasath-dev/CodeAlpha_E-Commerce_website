@@ -1,0 +1,57 @@
+{% extends 'base.html' %} {% block title %}Checkout - Stelmart{% endblock %}
+{%block content %}
+<div class="container">
+  <div class="row my-4">
+    <div class="col-12">
+      <h2>Checkout</h2>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header">
+          <h4>Shipping Information</h4>
+        </div>
+        <div class="card-body">
+          <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label for="shipping_address" class="form-label"
+                >Shipping Address</label
+              >
+              <textarea
+                name="shipping_address"
+                id="shipping_address"
+                class="form-control"
+                rows="4"
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Place Order</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-header">
+          <h4>Order Summary</h4>
+        </div>
+        <div class="card-body">
+          {% for item in cart_items %}
+          <div class="mb-2">
+            <p>
+              <strong>{{ item.product.name }}</strong> x {{ item.quantity }}
+            </p>
+            <p class="text-muted">₹{{ item.price }} each</p>
+          </div>
+          {% endfor %}
+          <hr />
+          <p><strong>Total: ₹{{ total }}</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

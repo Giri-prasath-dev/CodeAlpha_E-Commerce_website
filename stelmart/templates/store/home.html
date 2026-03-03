@@ -1,0 +1,99 @@
+{% extends 'base.html' %} 
+{% block title %}Home - Stelmart{% endblock %} 
+{%block content %}
+<div class="container">
+  <!-- Hero Section -->
+  <div class="row my-5">
+    <div class="col-12">
+      <div class="p-5 mb-4 bg-light rounded-3">
+        <div class="container-fluid py-5">
+          <h1 class="display-5 fw-bold">Welcome to Stelmart</h1>
+          <p class="col-md-8 fs-4">
+            Discover amazing products at great prices. Shop with us for the best
+            experience.
+          </p>
+          <a
+            href="{% url 'store:product_list' %}"
+            class="btn btn-primary btn-lg"
+            >Shop Now</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  {% if categories %}
+  <div class="row my-4">
+    <div class="col-12">
+      <h2 class="mb-3">Shop by Category</h2>
+    </div>
+    {% for category in categories %}
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="card">
+        <div class="card-body text-center">
+          <h5 class="card-title">{{ category.name }}</h5>
+          <a
+            href="{% url 'store:category_products' category.name %}"
+            class="btn btn-sm btn-outline-primary"
+            >View Products</a
+          >
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Featured Products -->
+  {% if featured_products %}
+  <div class="row my-4">
+    <div class="col-12">
+      <h2 class="mb-3">Featured Products</h2>
+    </div>
+    {% for product in featured_products %}
+    <div class="col-md-3 col-sm-6 mb-4">
+      <div class="card product-card h-100">
+        {% if product.image %}
+        <img
+          src="{{ product.image.url }}"
+          class="card-img-top"
+          alt="{{ product.name }}"
+        />
+        {% elif product.image_url %}
+        <img
+          src="{{ product.image_url }}"
+          class="card-img-top"
+          alt="{{ product.name }}"
+        />
+        {% else %}
+        <div class="text-center p-4 bg-light">
+          <i class="fas fa-image fa-3x text-muted"></i>
+        </div>
+        {% endif %}
+        <div class="card-body">
+          <h5 class="card-title">{{ product.name }}</h5>
+          <p class="card-text text-muted">
+            {{ product.description|truncatewords:15 }}
+          </p>
+          <h4 class="text-primary">₹{{ product.price }}</h4>
+          {% if product.stock_quantity > 0 %}
+          <span class="badge bg-success">In Stock</span>
+          {% else %}
+          <span class="badge bg-danger">Out of Stock</span>
+          {% endif %}
+        </div>
+        <div class="card-footer bg-white border-top-0">
+          <a
+            href="{% url 'store:product_detail' product.slug %}"
+            class="btn btn-outline-primary w-100"
+            >View Details</a
+          >
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
