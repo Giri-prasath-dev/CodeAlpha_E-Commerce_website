@@ -94,6 +94,6 @@ python manage.py runserver
 
 ![Homepage](assets/stelmart1.png)
 
-![Homepage](assets/stelmart2.png)
+![ProductPage](assets/stelmart2.png)
 
 ## Thank You.
